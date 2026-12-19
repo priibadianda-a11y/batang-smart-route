@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Batang Smart Route</title>
+<meta name="claude:search" content="Batang Smart Route adalah dashboard wisata Kabupaten Batang. Pengguna memilih titik asal dan tujuan lalu mencari rute terpendek (Dijkstra) dan terjauh (DFS backtracking) pada graf berbobot 14 simpul. Ada visualisasi langkah Dijkstra, verifikasi Bellman-Ford, dan pengujian otomatis. Tema navy dan hijau.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<nav><b>🧭 Batang Smart Route</b><button id="burger" aria-label="Menu">☰</button><div id="links"><a href="#beranda">Beranda</a><a href="#peta">Peta Wisata</a><a href="#rute">Cari Rute</a><a href="#dijk">Graf & Dijkstra</a><a href="#vv">Verifikasi & Validasi</a><a href="#katalog">Katalog</a><a href="#tentang">Tentang</a></div></nav>
+<div class="hero" id="beranda"><h1>Jelajahi Batang dengan Rute Terbaik</h1><p>Temukan jalur wisata terpendek dan terjauh menggunakan algoritma graf.</p><a class="btn" href="#rute">Mulai Jelajah</a> <a class="btn s" href="#peta">Lihat Peta</a></div>
+<main>
+<div class="stats"><div class="card"><b>14</b>Lokasi Wisata</div><div class="card"><b>16</b>Jalur Penghubung</div><div class="card"><b>Dijkstra</b>Algoritma</div><div class="card"><b>Live</b>Perhitungan Rute Interaktif</div></div>
+
+<section id="peta"><h2>Peta Wisata & Pencarian Rute</h2>
+<div class="grid"><div class="card"><div class="zc"><button class="btn g" id="zi" aria-label="Perbesar">＋</button><button class="btn g" id="zo" aria-label="Perkecil">－</button><button class="btn g" id="zr" aria-label="Reset zoom">⟲</button><span class="small">Cubit dua jari / scroll untuk zoom, geser untuk menggerakkan peta.</span></div><svg id="map" viewBox="90 100 1180 640"></svg>
+<p class="small">Peta skematik: posisi simpul mengikuti tata letak graf pada PDF. Garis adalah <b>hubungan graf</b>, bukan jalan nyata. Koordinat geografis belum diverifikasi (data sementara).</p></div>
+<div class="card" id="rute"><h3 style="margin-top:0">Cari Rute</h3>
+<label>Titik Asal<select id="src"></select></label><label>Titik Tujuan<select id="dst"></select></label>
+<label>Optimasi<select id="crit"><option value="2">Jarak terpendek (km)</option><option value="3">Waktu tercepat (menit)</option></select></label>
+<div class="row"><button class="btn" id="bS">CARI RUTE TERPENDEK</button><button class="btn o" id="bL">CARI RUTE TERJAUH</button><button class="btn s" style="background:var(--navy);color:#fff" id="bB">BANDINGKAN RUTE</button><button class="btn g" id="bR">RESET</button></div>
+<div id="res" style="margin-top:12px;font-size:14px"><span class="small">Klik simpul pada peta untuk info, atau pilih asal/tujuan lalu cari rute.</span></div></div></div></section>
+
+<section id="dijk"><h2>Visualisasi Proses Dijkstra</h2><div class="card">
+<p class="small">Memakai asal, tujuan, dan kriteria yang dipilih di panel Cari Rute. Relaksasi: untuk tetangga v dari u, jika d[u]+w(u,v) &lt; d[v] maka d[v] diperbarui dan prev[v]=u.</p>
+<div class="row"><button class="btn" id="dS">Mulai</button><button class="btn s" style="background:var(--navy);color:#fff" id="dN">Langkah Berikutnya</button><button class="btn g" id="dP">Sebelumnya</button><button class="btn g" id="dR">Reset</button></div>
+<p id="dInfo" class="small"></p><div class="sc"><table id="dT"></table></div></div></section>
+
+<section id="vv"><h2>Verifikasi & Validasi Algoritma</h2><div class="card"><div class="row"><button class="btn" id="vRun">Jalankan Verifikasi</button><button class="btn s" style="background:var(--navy);color:#fff" id="tRun">Jalankan Pengujian Otomatis</button><button class="btn o" id="valRun">Jalankan Validasi</button></div>
+<h3>A. Verifikasi</h3><div class="sc"><table id="vT"></table></div><h3>Pengujian Otomatis (fungsi algoritma asli)</h3><div class="sc"><table id="tT"></table></div><h3>B. Validasi</h3><div class="sc"><table id="valT"></table></div></div></section>
+
+<section id="katalog"><h2>Katalog Wisata</h2><div class="cat" id="cat"></div></section>
+<section id="tentang"><h2>Tentang</h2><div class="card"><p>Proyek Teori Graf: graf tak berarah berbobot G=(V,E) dengan 14 simpul dan 16 sisi dari PDF "Representasi Graf Berbobot – Mapping Peta Wisata Kota Batang". Jarak dan waktu adalah estimasi, bukan data resmi. Rute terpendek memakai Dijkstra (bobot nonnegatif), pembanding Bellman-Ford. Dijkstra standar <b>tidak</b> dipakai untuk rute terjauh; rute terjauh = jalur sederhana berbobot terbesar, dicari dengan DFS backtracking.</p></div></section>
+</main>
+<script src="js/app.js" defer></script></body></html>
